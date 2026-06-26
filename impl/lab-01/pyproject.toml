@@ -1,0 +1,28 @@
+[project]
+name = "rca-lab-01"
+version = "0.1.0"
+description = "Lab 01 — Automated Root Cause Analysis (Agentic AIOps). Self-contained reference implementation."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # --- Foundation: config, telemetry generation, KQL queries ---
+    "python-dotenv>=1.0",
+    "azure-identity>=1.19",
+    "azure-monitor-query>=1.4",
+    "azure-monitor-opentelemetry-exporter>=1.0.0b30",
+    # --- Read-only MCP servers (standalone fastmcp library) ---
+    "fastmcp>=2.3",
+    # --- Agents / workflow (Microsoft Agent Framework) ---
+    # NOTE: never add the `agent-framework` meta-package — its [all] extras pull
+    # agent-framework-azure-ai-search with an unsatisfiable azure-search-documents pin.
+    "agent-framework-core>=1.0.0b1",
+    "agent-framework-openai>=1.0.0b1",
+    # --- Notebook UI ---
+    "ipywidgets>=8.1",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+# Lab convention: manage deps with `uv add`, never ad-hoc `pip install`
+# (a later `uv sync` would wipe pip-installed packages, and this .venv ships without pip).
+package = false

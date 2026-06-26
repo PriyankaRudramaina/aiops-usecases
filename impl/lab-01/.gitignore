@@ -1,0 +1,13 @@
+# Secrets & runtime artifacts — never commit
+.env
+.deploys.json
+.audit.log
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Provisioning outputs
+provision/outputs.json
